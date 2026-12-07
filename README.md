@@ -1,48 +1,77 @@
 # Kwa_Dli Forex Analysis GOLD
 
-A fresh, GitHub-tracked application for educational XAUUSD (Gold) market analysis.
+A clean React and Django application for educational XAUUSD (Gold) market analysis.
 
-## Project goals
+## Current foundation
 
-- Analyse XAUUSD across M5, M15, H1 and H4 timeframes.
-- Identify chart patterns and technical-indicator confluence.
-- Confirm setups across multiple timeframes.
-- Present transparent analysis, signal rationale and invalidation conditions.
-- Support manual review and paper simulation only.
+- **Frontend:** React 19 + Vite 7
+- **Backend:** Django 5.2 + Django REST Framework
+- **Database:** PostgreSQL through `DATABASE_URL`; SQLite fallback for initial local setup
+- **API health check:** `GET /api/v1/health/`
 
-## Planned technology
+## Project scope
 
-- **Frontend:** React
-- **Backend:** Django REST Framework
-- **Database:** PostgreSQL
-- **Version control:** Git and GitHub
-
-Technology versions and deployment choices will be documented before implementation.
+- XAUUSD only.
+- Analysis timeframes: M5, M15, H1 and H4.
+- Planned signal recognition: chart patterns and technical indicators.
+- Planned confirmation: multi-timeframe analysis.
+- Intended operating mode: analysis and paper simulation only.
 
 ## Operating boundaries
 
-- Analysis and paper simulation only; no live broker connection or real-money order execution.
+- No live broker connection or real-money order execution.
 - A signal or confluence score is not a guarantee or probability of profit.
 - Missing, stale or invalid market data must be clearly identified.
-- No signal should be presented as actionable without its rationale, timeframe context and invalidation conditions.
+- Signal results must include rationale, timeframe context, invalidation and expiry.
+- Do not commit credentials, secrets, local databases or real `.env` files.
 
-## Initial development milestones
+## Repository structure
 
-1. **Foundation:** repository rules, project structure, environment configuration and development documentation.
-2. **Backend foundation:** Django project, API structure, configuration and automated tests.
-3. **Market-data layer:** validated XAUUSD candle data and timeframe handling.
-4. **Signal analysis:** pattern and indicator recognition with multi-timeframe confirmation.
-5. **Frontend:** dashboard, chart context, signal details and simple notifications.
-6. **Quality and release:** security review, tests, documentation and deployment preparation.
+```
+backend/   Django API and backend tests
+frontend/  React dashboard and frontend tests
+docs/      Architecture and development plan
+```
 
-## Development principles
+## Local setup
 
-- Build from a clean codebase.
-- Keep frontend, backend and configuration clearly separated.
-- Never commit secrets, credentials, local databases or environment files.
-- Add automated tests for important behavior.
-- Preserve clear documentation of signal logic and changes.
+### Backend
 
-## Project status
+```bash
+cd backend
+python -m venv .venv
+# Windows PowerShell: .venv\\Scripts\\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+copy .env.example .env
+python manage.py migrate
+python manage.py test
+python manage.py runserver
+```
 
-**Status:** Initial repository setup. Application code has not yet been added.
+For PostgreSQL, create a database and set `DATABASE_URL` in `backend/.env`. If it is omitted, the scaffold uses SQLite for local bootstrapping only.
+
+### Frontend
+
+In a second terminal:
+
+```bash
+cd frontend
+npm install
+copy .env.example .env
+npm run test
+npm run build
+npm run dev
+```
+
+The frontend development server normally runs at `http://127.0.0.1:5173`; the backend runs at `http://127.0.0.1:8000`.
+
+## Development milestones
+
+1. Foundation and baseline tests.
+2. Validated market-data contracts and provider boundary.
+3. Pattern/indicator signal engine with multi-timeframe confirmation.
+4. Dashboard signal presentation and simple notifications.
+5. Paper simulation, historical evaluation and release review.
+
+See [Architecture](docs/ARCHITECTURE.md) and [Development Plan](docs/DEVELOPMENT_PLAN.md).
